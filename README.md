@@ -6,18 +6,11 @@ A small enterprise network designed and built in Cisco Packet Tracer: three rout
 
 ## Topology
 
-```mermaid
-flowchart TB
-  ISP["ISP · 203.0.113.2"] --- R1["R1 core + NAT · lo 192.168.1.60"]
-  R1 --- R2["R2 Floor 1 · lo .61"]
-  R1 --- R3["R3 Floor 2 · lo .62"]
-  R2 ---|"added link .56/30"| R3
-  R2 --- SW1["SW1 · VLAN 10, 20, 99"]
-  R3 --- SW2["SW2 · VLAN 30, 99"]
-  SW1 --- A["Admin: 3 PCs + printer"]
-  SW1 --- M["Management: 3 PCs"]
-  SW2 --- D["Development: 3 PCs + server"]
-```
+![Packet Tracer workspace of the final network](diagrams/packet-tracer-topology.png)
+
+*The final network in Cisco Packet Tracer.*
+
+![Logical diagram with addressing, VLANs and the added R2-R3 link](diagrams/topology.png)
 
 | Block | Use | Block | Use |
 |---|---|---|---|
