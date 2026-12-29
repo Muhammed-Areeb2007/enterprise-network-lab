@@ -81,20 +81,34 @@ After: snooping enabled, uplink trusted
 Before: PC-A2 takes the rogue lease (10.66.66.11, gateway 10.66.66.1)  
 ![](evidence/dhcp-before-rogue-lease.png) After: PC-A2 keeps the real lease (192.168.1.22, gateway 192.168.1.17)  
 ![](evidence/dhcp-after-real-lease.png) Binding table  
-![](evidence/dhcp-after-binding-table.png)
-
+![](evidence/dhcp-after-binding-table.png)  
 **6. Redundant path**: with the R1-R2 link shut, the base network loses all routes; the hardened one reroutes through R3. Before: R2 Gig0/0 down  
-![](evidence/resil-before-interfaces.png) 
+![](evidence/resil-before-interfaces.png)   
 After: R2 Gig0/0 down  
-![](evidence/resil-after-interfaces.png) 
+![](evidence/resil-after-interfaces.png)   
 Before: only connected routes, no gateway  
-![](evidence/resil-before-routes.png) 
+![](evidence/resil-before-routes.png)   
 After: everything, including the default route, via R3  
-![](evidence/resil-after-routes.png) 
+![](evidence/resil-after-routes.png)   
 Before: pings turn to "unreachable"  
-![](evidence/resil-before-ping.png) 
+![](evidence/resil-before-ping.png)   
 After: 55 of 55 replies, 0% loss  
 ![](evidence/resil-after-ping.png)
+
+**6. Redundant path**  
+With the R1-R2 link shut, the base network loses all routes, while the hardened network reroutes through R3.  
+Before: R2 Gig0/0 down  
+![Before interfaces](evidence/resil-before-interfaces.png)  
+After: R2 Gig0/0 down  
+![After interfaces](evidence/resil-after-interfaces.png)  
+Before: Only connected routes, no gateway  
+![Before routing table](evidence/resil-before-routes.png)  
+After: Everything, including the default route, via R3  
+![After routing table](evidence/resil-after-routes.png)  
+Before: Pings return "unreachable"  
+![Before ping test](evidence/resil-before-ping.png)  
+After: 55 of 55 replies, 0% packet loss  
+![After ping test](evidence/resil-after-ping.png)
 
 ## Automation
 
