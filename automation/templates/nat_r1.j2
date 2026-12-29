@@ -1,0 +1,10 @@
+! R1: PAT so the private /26 shares R1's public address
+interface Gig0/0
+ ip nat inside
+interface Gig0/1
+ ip nat inside
+interface Gig0/2
+ ip nat outside
+no access-list 1
+access-list 1 permit {{ lan_net }} {{ lan_wildcard }}
+ip nat inside source list 1 interface Gig0/2 overload

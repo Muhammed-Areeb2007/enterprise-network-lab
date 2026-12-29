@@ -1,0 +1,27 @@
+! Switches: park unused ports, lock access ports to one MAC, harden the trunk,
+! DHCP snooping, then ARP inspection. Order matters: features are switched on first, trust
+! settings come before ARP inspection is enabled so the gateway's ARP replies are never dropped.
+vlan {{ blackhole_vlan }}
+ name BLACKHOLE
+ip dhcp snooping
+ip dhcp snooping vlan {{ snooping_vlans }}
+interface range {{ unused_ports }}
+ switchport mode access
+ switchport access vlan {{ blackhole_vlan }}
+ shutdown
+interface range {{ access_ports }}
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ ip dhcp snooping limit rate 15
+interface {{ uplink }}
+ switchport trunk native vlan {{ blackhole_vlan }}
+ switchport nonegotiate
+ ip dhcp snooping trust
+ ip arp inspection trust
+interface range {{ static_ports }}
+ ip arp inspection trust
+ip arp inspection vlan {{ snooping_vlans }}

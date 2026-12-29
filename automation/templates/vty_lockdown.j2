@@ -1,0 +1,8 @@
+! Only the Management VLAN may log in. Keep this template LAST in the list.
+! The ACL is deleted and rebuilt so re-running never leaves stale or duplicate entries.
+no ip access-list standard VTY-ACCESS
+ip access-list standard VTY-ACCESS
+ permit {{ mgmt_net }} {{ mgmt_wildcard }}
+ deny any
+line vty 0 4
+ access-class VTY-ACCESS in

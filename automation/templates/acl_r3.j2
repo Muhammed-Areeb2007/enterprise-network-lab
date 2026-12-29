@@ -1,0 +1,18 @@
+! R3, inbound on the Development VLAN (30), where Dev-Server lives.
+! Replies the server must be able to send (UDP has no "established" flag, so each is matched exactly):
+!   5  DNS replies to Admin and Management     6  NTP replies to infrastructure (routers/switches)
+!   7  web replies to Admin (established TCP)
+! 10, 20: Development may answer Management's pings/TCP. 30, 40: no new traffic to offices or infrastructure.
+! The ACL is deleted and rebuilt so re-running never leaves stale or duplicate entries.
+no ip access-list extended DEV-IN
+ip access-list extended DEV-IN
+ 5 permit udp host {{ dns_server }} eq 53 {{ office_net }} {{ office_wildcard }}
+ 6 permit udp host {{ ntp }} eq 123 {{ infra_net }} {{ infra_wildcard }}
+ 7 permit tcp host {{ dns_server }} eq 80 {{ admin_net }} {{ admin_wildcard }} established
+ 10 permit icmp any {{ mgmt_net }} {{ mgmt_wildcard }} echo-reply
+ 20 permit tcp any {{ mgmt_net }} {{ mgmt_wildcard }} established
+ 30 deny ip any {{ office_net }} {{ office_wildcard }}
+ 40 deny ip any {{ infra_net }} {{ infra_wildcard }}
+ 50 permit ip any any
+interface Gig0/1.30
+ ip access-group DEV-IN in

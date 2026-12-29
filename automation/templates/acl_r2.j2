@@ -1,0 +1,17 @@
+! R2, inbound on the Admin VLAN (10).
+! Admin may: use Dev-Server's DNS (5) and web page (6), answer Management's pings/TCP (10, 20), reach the internet (60).
+! Admin may not: start traffic to Management, Development or any infrastructure address.
+! Reply rules are scoped to Management, the only network allowed to start connections to Admin.
+! The ACL is deleted and rebuilt so re-running never leaves stale or duplicate entries.
+no ip access-list extended ADMIN-IN
+ip access-list extended ADMIN-IN
+ 5 permit udp any host {{ dns_server }} eq 53
+ 6 permit tcp any host {{ dns_server }} eq 80
+ 10 permit icmp any {{ mgmt_net }} {{ mgmt_wildcard }} echo-reply
+ 20 permit tcp any {{ mgmt_net }} {{ mgmt_wildcard }} established
+ 30 deny ip any {{ mgmt_net }} {{ mgmt_wildcard }}
+ 40 deny ip any {{ dev_net }} {{ dev_wildcard }}
+ 50 deny ip any {{ infra_net }} {{ infra_wildcard }}
+ 60 permit ip any any
+interface Gig0/1.10
+ ip access-group ADMIN-IN in

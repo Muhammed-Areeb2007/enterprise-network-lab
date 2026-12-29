@@ -1,0 +1,9 @@
+! Applied to every device: logging, time, SSH-only remote access
+service timestamps log datetime msec
+logging host {{ syslog }}
+clock timezone GST 4
+ntp server {{ ntp }}
+service password-encryption
+line vty 0 4
+ transport input ssh
+ login local

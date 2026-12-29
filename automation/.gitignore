@@ -1,0 +1,5 @@
+# Backups contain running-configs (hashed secrets, internal addressing) - keep them out of Git
+backups/
+__pycache__/
+*.pyc
+.env
