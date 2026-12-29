@@ -84,11 +84,16 @@ Before: PC-A2 takes the rogue lease (10.66.66.11, gateway 10.66.66.1)
 ![](evidence/dhcp-after-binding-table.png)
 
 **6. Redundant path**: with the R1-R2 link shut, the base network loses all routes; the hardened one reroutes through R3. Before: R2 Gig0/0 down  
-![](evidence/resil-before-interfaces.png) After: R2 Gig0/0 down  
-![](evidence/resil-after-interfaces.png) Before: only connected routes, no gateway  
-![](evidence/resil-before-routes.png) After: everything, including the default route, via R3  
-![](evidence/resil-after-routes.png) Before: pings turn to "unreachable"  
-![](evidence/resil-before-ping.png) After: 55 of 55 replies, 0% loss  
+![](evidence/resil-before-interfaces.png) 
+After: R2 Gig0/0 down  
+![](evidence/resil-after-interfaces.png) 
+Before: only connected routes, no gateway  
+![](evidence/resil-before-routes.png) 
+After: everything, including the default route, via R3  
+![](evidence/resil-after-routes.png) 
+Before: pings turn to "unreachable"  
+![](evidence/resil-before-ping.png) 
+After: 55 of 55 replies, 0% loss  
 ![](evidence/resil-after-ping.png)
 
 ## Automation
